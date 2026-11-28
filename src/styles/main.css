@@ -577,6 +577,51 @@ body.has-cursor .cursor-ring {
     }
 }
 
+.panel-fab {
+    position: fixed;
+    left: clamp(16px, 3vw, 32px);
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    z-index: 80;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border: 1px solid rgba(247, 243, 237, .18);
+    border-radius: 999px;
+    background: var(--plum);
+    color: var(--ivory);
+    box-shadow: 0 12px 32px -14px rgba(68, 38, 56, .65);
+    font-size: .82rem;
+    font-weight: 700;
+    transition: transform .3s var(--ease), background .3s, box-shadow .3s
+}
+
+.panel-fab:hover {
+    transform: translateY(-3px);
+    background: var(--wine);
+    box-shadow: 0 16px 34px -14px rgba(68, 38, 56, .75)
+}
+
+.panel-fab svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    color: var(--peach)
+}
+
+@media(max-width:480px) {
+    .panel-fab {
+        width: 50px;
+        height: 50px;
+        padding: 0
+    }
+
+    .panel-fab span {
+        display: none
+    }
+}
+
 /* ============================================================
    ۴) هیرو
    ============================================================ */
@@ -2298,6 +2343,10 @@ body.drawer-open .drawer-bg {
     display: grid;
     grid-template-rows: 0fr;
     transition: grid-template-rows .5s var(--ease)
+}
+
+.acc-item.open .acc-panel {
+    grid-template-rows: 1fr
 }
 
 .acc-panel>div {
