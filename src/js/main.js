@@ -27,6 +27,9 @@ const money = n => fa(n) + ' تومان';
 const toEn = s => String(s).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9]/g, '');
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE = matchMedia('(pointer: fine)').matches;
+let preloaderAudioContext;
+let preloaderSoundPlayed = false;
+let removePreloaderSoundUnlock;
 
 const FALLBACK = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640"><rect width="900" height="640" fill="#EFE7DC"/><circle cx="430" cy="310" r="15" fill="#C58F94"/><circle cx="470" cy="310" r="15" fill="#D98270"/><text x="450" y="380" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="30" fill="#713E55">nearly</text></svg>`);
 document.addEventListener('error', e => {
@@ -44,6 +47,72 @@ function toast(msg) {
   refreshIcons();
   gsap.fromTo(t, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'power3.out' });
   setTimeout(() => gsap.to(t, { y: 16, opacity: 0, duration: .45, onComplete: () => t.remove() }), 3400);
+}
+
+function playPreloaderChime(fromGesture = false) {
+  if (REDUCED || preloaderSoundPlayed) return true;
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return false;
+
+  preloaderAudioContext ??= new AudioContext();
+  const context = preloaderAudioContext;
+  if (context.state !== 'running') {
+    context.resume().then(() => {
+      if (context.state === 'running') playPreloaderChime(true);
+    }).catch(() => {
+      // Autoplay is blocked until the visitor interacts with the page.
+    });
+    return false;
+  }
+
+  const now = context.currentTime + .04;
+  const master = context.createGain();
+  const filter = context.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(2600, now);
+  master.gain.setValueAtTime(.0001, now);
+  master.gain.exponentialRampToValueAtTime(.42, now + .08);
+  master.gain.exponentialRampToValueAtTime(.0001, now + .92);
+  filter.connect(master).connect(context.destination);
+
+  [
+    [392, 0, .62, .055, 'sine'],
+    [523.25, .12, .74, .043, 'sine'],
+    [659.25, .24, .86, .03, 'triangle'],
+  ].forEach(([frequency, offset, length, volume, type]) => {
+    const oscillator = context.createOscillator();
+    const envelope = context.createGain();
+    const start = now + offset;
+    const end = start + length;
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(frequency, start);
+    envelope.gain.setValueAtTime(.0001, start);
+    envelope.gain.exponentialRampToValueAtTime(volume, start + .045);
+    envelope.gain.exponentialRampToValueAtTime(.0001, end);
+    oscillator.connect(envelope).connect(filter);
+    oscillator.start(start);
+    oscillator.stop(end + .04);
+  });
+
+  preloaderSoundPlayed = true;
+  if (fromGesture) removePreloaderSoundUnlock?.();
+  return true;
+}
+
+function initPreloaderSound() {
+  if (REDUCED) return;
+  playPreloaderChime();
+  const unlock = () => {
+    const preloader = $('#preloader');
+    if (!preloader || getComputedStyle(preloader).display === 'none') {
+      removePreloaderSoundUnlock?.();
+      return;
+    }
+    playPreloaderChime(true);
+  };
+  const events = ['pointerdown', 'keydown', 'touchstart'];
+  events.forEach(event => window.addEventListener(event, unlock, { once: true, passive: true }));
+  removePreloaderSoundUnlock = () => events.forEach(event => window.removeEventListener(event, unlock));
 }
 
 /* Custom cursor and magnetic elements run only with a fine pointer. */
@@ -783,6 +852,7 @@ $$('[data-open-planner]').forEach(b => b.addEventListener('click', () => {
 
 function preloaderIntro() {
   const pre = $('#preloader');
+  initPreloaderSound();
   if (REDUCED) { pre.remove(); return; }
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
   tl.from('.pl-motif i', { scale: 0, duration: .5, stagger: .1 })
@@ -792,6 +862,7 @@ function preloaderIntro() {
     .to('.pl-line i', { scaleX: 1, duration: .7, ease: 'power2.inOut' }, '-=.4')
     .to(pre, { yPercent: -100, duration: .9, ease: 'power4.inOut', delay: .1 })
     .set(pre, { display: 'none' })
+    .add(() => removePreloaderSoundUnlock?.())
     .add(heroEntrance, '-=.55');
 }
 function heroEntrance() {
