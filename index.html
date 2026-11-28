@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEARLY — غافلگیری‌های قشنگ برای عزیزانت در ایران</title>
+    <meta name="description"
+        content="از هر جای دنیا، برای عزیزانت در ایران یک غافلگیری خاص بساز. NEARLY از ایده تا هماهنگی آخرین جزئیات کنار توست.">
+    <meta property="og:title" content="NEARLY — عشق، با دقت送达 نیست؛ با دقت طراحی می‌شود">
+    <meta property="og:description" content="فاصله نباید مانع ساختن لحظه‌های قشنگ باشد.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="./src/assets/favicon.svg">
+</head>
+
+<body>
+
+    <!-- لایه‌های سراسری -->
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span class="cursor-label"></span></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- پیش‌بارگذار -->
+    <div id="preloader" aria-hidden="true">
+        <div class="pl-inner">
+            <div class="pl-motif"><i></i><i></i></div>
+            <div class="pl-word">nearly</div>
+            <p class="pl-tag">لحظه‌های قشنگ، از دور هم می‌رسند</p>
+            <div class="pl-line"><i></i></div>
+        </div>
+    </div>
+
+    <!-- هدر -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header-in">
+            <a href="#hero" class="logo" aria-label="NEARLY — صفحهٔ اصلی">
+                <span class="motif" aria-hidden="true"><i></i><i></i></span>
+                <span class="logo-word">nearly</span>
+            </a>
+            <nav class="main-nav" aria-label="ناوبری اصلی">
+                <a href="#services">خدمات</a>
+                <a href="#how">روند کار</a>
+                <a href="#experiences">تجربه‌ها</a>
+                <a href="#pricing">قیمت شفاف</a>
+                <a href="#faq">سؤال‌ها</a>
+            </nav>
+            <div class="header-actions">
+                <div class="lang-sw" role="group" aria-label="انتخاب زبان">
+                    <button class="on" type="button">فا</button>
+                    <button type="button" data-lang="en">EN</button>
+                </div>
+                <button class="btn btn-primary header-cta" data-open-planner>ساختن غافلگیری</button>
+                <button class="burger" id="burgerBtn" aria-label="باز کردن منو"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- منوی موبایل -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <div class="mm-head">
+            <span class="logo-word">nearly</span>
+            <button class="mm-close" id="mmClose" aria-label="بستن منو"><i data-lucide="x"></i></button>
+        </div>
+        <nav class="mm-links" aria-label="ناوبری موبایل">
+            <a href="#services"><small>01</small>خدمات</a>
+            <a href="#how"><small>02</small>روند کار</a>
+            <a href="#experiences"><small>03</small>تجربه‌ها</a>
+            <a href="#pricing"><small>04</small>قیمت شفاف</a>
+            <a href="#faq"><small>05</small>سؤال‌ها</a>
+        </nav>
+        <div class="mm-foot">
+            <button class="btn btn-peach" data-open-planner>ساختن غافلگیری</button>
+            <div class="lang-sw" role="group" aria-label="انتخاب زبان">
+                <button class="on" type="button">فا</button>
+                <button type="button" data-lang="en">EN</button>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- ═══════════ سکشن ۱ — هیرو ═══════════ -->
+        <section class="hero" id="hero">
+            <span class="hero-bg-word" data-depth="0.35" aria-hidden="true">نزدیک‌تر</span>
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <span class="hero-overline hero-el">
+                        <span class="motif" aria-hidden="true"><i></i><i></i></span>
+                        برای عزیزانت در ایران — از هر نقطهٔ دنیا
+                    </span>
+                    <h1 class="h-display" style="margin-top:22px">
+                        <span class="line-mask"><span>فاصله، نباید مانعِ</span></span>
+                        <span class="line-mask"><span>ساختنِ <em class="hl">لحظه‌های قشنگ<svg class="hl-underline"
+                                        viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true">
+                                        <path d="M3 9 C 60 2, 150 3, 217 6" pathLength="1" />
+                                    </svg></em></span></span>
+                        <span class="line-mask"><span>باشد.</span></span>
+                    </h1>
+                    <p class="lead hero-sub hero-el">از هر جای دنیا، برای عزیزانت در ایران یک غافلگیری خاص بساز؛ از
+                        اولین ایده تا هماهنگیِ آخرین جزئیات، کنار تو هستیم.</p>
+                    <div class="hero-ctas hero-el">
+                        <button class="btn btn-primary" data-magnetic data-open-planner>شروع برنامه‌ریزی غافلگیری <i
+                                data-lucide="arrow-left"></i></button>
+                        <a class="link-under" href="#experiences">دیدن تجربه‌ها</a>
+                    </div>
+                    <div class="hero-meta hero-el">
+                        <span class="motif" aria-hidden="true"><i></i><i></i></span>
+                        هماهنگی محلی در ایران · قیمت روشن و ریز · طراحی برای «خودِ او»
+                    </div>
+                </div>
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="hv-main" data-depth="0.7">
+                        <div class="hv-clip"><img
+                                src="./src/assets/images/photo-1549465220-1a8b9238cd48.webp"
+                                alt="دسته‌گل فصلی پیچیده‌شده در کاغذ کرافت" fetchpriority="high"></div>
+                    </div>
+                    <div class="hv-sub" data-depth="1.15"><img
+                            src="./src/assets/images/photo-1464349095431-e9a21285b5f3.webp"
+                            alt="کیک تولد با شمع‌های روشن" loading="lazy"></div>
+                    <div class="hv-card" data-depth="1.5">
+                        <img src="./src/assets/images/photo-1455390582262-044cdead277a.webp"
+                            alt="دست‌خط روی کاغذ" loading="lazy">
+                        <p>کارتی با دست‌خطِ خودِ تو</p>
+                    </div>
+                    <span class="hv-chip c1" data-depth="1.8"><span>هماهنگی با تأمین‌کننده‌های محلی</span></span>
+                    <span class="hv-chip c2" data-depth="1.35"><span>پیش‌فاکتور شفاف و ریز</span></span>
+                    <p class="hv-caption">دسته‌گلی برای مادر، از آن‌سوی دنیا</p>
+                </div>
+            </div>
+            <div class="scroll-cue hero-el" aria-hidden="true">
+                <small>اسکرول کن</small>
+                <div class="track"><i></i></div>
+            </div>
+        </section>
+
+        <!-- نوار کلمات -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-inner" id="marqueeInner">
+                <span>دسته‌گل و گل‌رخ <span class="motif"><i></i><i></i></span></span>
+                <span>کیک و دسر <span class="motif"><i></i><i></i></span></span>
+                <span>شام و رستوران <span class="motif"><i></i><i></i></span></span>
+                <span>عکاسی و فیلم <span class="motif"><i></i><i></i></span></span>
+                <span>دکور و چیدمان <span class="motif"><i></i><i></i></span></span>
+                <span>هدیه‌های شخصی <span class="motif"><i></i><i></i></span></span>
+                <span>تولد <span class="motif"><i></i><i></i></span></span>
+                <span>سالگرد <span class="motif"><i></i><i></i></span></span>
+                <span>فقط چون دلم برات تنگ شده <span class="motif"><i></i><i></i></span></span>
+            </div>
+        </div>
+
+        <!-- ═══════════ سکشن ۲ — فاصله ═══════════ -->
+        <section class="s-distance on-dark sec" id="distance">
+            <div class="container dist-grid">
+                <div class="dist-copy">
+                    <span class="overline"><span class="motif" aria-hidden="true"><i></i><i></i></span>Why Nearly</span>
+                    <h2 class="h-2 words-scrub" style="margin-top:16px">گاهی فقط می‌خواهی از دور، نزدیک‌تر باشی.</h2>
+                    <p class="lead">تولدش را از پشتِ صفحه تماشا کرده‌ای؛ سالگردتان به یک تماسِ تصویری ختم شده؛ و هدیه‌ای
+                        که می‌فرستی آن «حسی» را ندارد که در سر داری.</p>
+                    <p class="lead" style="margin-top:14px">NEARLY این وسط ایستاده است — نه به جایِ تو، بلکه به نامِ تو.
+                    </p>
+                </div>
+                <div class="dist-visual">
+                    <figure class="dist-item a" id="distA">
+                        <img src="./src/assets/images/photo-1511707171634-5f897ff02aa9.webp"
+                            alt="دور بودن؛ یک پیام روی گوشی" loading="lazy">
+                        <figcaption class="dist-cap">آن‌جا: یک پیک روی گوشی</figcaption>
+                    </figure>
+                    <div class="dist-line" aria-hidden="true"></div>
+                    <figure class="dist-item b" id="distB">
+                        <img src="./src/assets/images/photo-1513151233558-d860c5398176.webp"
+                            alt="لحظهٔ جشن و شادی" loading="lazy">
+                        <figcaption class="dist-cap">اینجا: یک خندهٔ ناگهانی</figcaption>
+                    </figure>
+                </div>
+            </div>
+            <div class="container dist-end">
+                <p class="words-scrub">فاصله را نمی‌شود برداشت؛ <span class="w">ولی می‌شود پر کرد.</span></p>
+            </div>
+        </section>
+
+        <!-- ═══════════ سکشن ۳ — خدمات ═══════════ -->
+        <section class="sec" id="services">
+            <div class="container">
+                <div class="sec-head">
+                    <div>
+                        <span class="overline"><span class="motif"
+                                aria-hidden="true"><i></i><i></i></span>Services</span>
+                        <h2 class="h-2 rv-up">هر چیزی که «حال» می‌سازد.</h2>
+                    </div>
+                    <p class="lead rv-up">از یک شاخه گل تا یک جشنِ کامل؛ هر چیزی که قرار است به دستِ او برسد، از همین‌جا
+                        هماهنگ می‌شود. روی هر کدام بزن تا بیشتر بدانی.</p>
+                </div>
+                <div class="mosaic" id="mosaic"></div>
+            </div>
+        </section>
+
+        <!-- ═══════════ سکشن ۴ — روند کار ═══════════ -->
+        <section class="s-how sec" id="how">
+            <div class="container">
+                <div style="text-align:center;max-width:640px;margin-inline:auto;margin-bottom:clamp(44px,6vw,80px)">
+                    <span class="overline" style="justify-content:center"><span class="motif"
+                            aria-hidden="true"><i></i><i></i></span>How it works</span>
+                    <h2 class="h-2 rv-up" style="margin-top:14px">از یک ایدهٔ ساده تا یک لحظهٔ فراموش‌نشدنی.</h2>
+                </div>
+                <div class="how-wrap">
+                    <div class="how-track" aria-hidden="true">
+                        <div class="how-fill" id="howFill"></div>
+                    </div>
+                    <div class="step" data-step>
+                        <div class="step-top"><span class="step-num">۰۱</span>
+                            <h3>بگو برای کی و برای چه</h3>
+                        </div>
+                        <p>چند سؤال کوتاه دربارهٔ مناسبت، رابطه‌ات و سلیقهٔ او؛ کمتر از چند دقیقه طول می‌کشد.</p>
+                        <span class="step-chip">حدود ۲ دقیقه گفت‌وگو</span>
+                    </div>
+                    <div class="step" data-step>
+                        <div class="step-top"><span class="step-num">۰۲</span>
+                            <h3>ایده‌های شخصی‌شده را ببین</h3>
+                        </div>
+                        <p>چند تجربهٔ پیشنهادی با جزئیات و قیمتِ تقریبیِ ریز؛ همه شفاف، همه قابل تغییر.</p>
+                        <span class="step-chip">همان لحظه</span>
+                    </div>
+                    <div class="step" data-step>
+                        <div class="step-top"><span class="step-num">۰۳</span>
+                            <h3>سلیقه‌ات را اعمال کن</h3>
+                        </div>
+                        <p>اقلام را کم و زیاد کن، افزودنی‌ها را انتخاب کن و پیش‌فاکتور نهایی را ببین.</p>
+                        <span class="step-chip">قابل ویرایش</span>
+                    </div>
+                    <div class="step" data-step>
+                        <div class="step-top"><span class="step-num">۰۴</span>
+                            <h3>ما می‌چینیم، تو می‌رسی</h3>
+                        </div>
+                        <p>هماهنگیِ محلی با تأمین‌کننده‌ها انجام می‌شود و تو در جریانِ تمام مراحل می‌مانی.</p>
+                        <span class="step-chip">تا خودِ لحظه</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ سکشن ۵ — تجربه‌های نمونه ═══════════ -->
+        <section class="s-exp on-dark" id="experiences">
+            <div class="container exp-head sec-head" style="margin-bottom:0">
+                <div>
+                    <span class="overline"><span class="motif" aria-hidden="true"><i></i><i></i></span>Sample
+                        Experiences</span>
+                    <h2 class="h-2 rv-up" style="margin-top:14px">چند تجربه برای الهام گرفتن.</h2>
+                </div>
+                <p class="lead rv-up">ایده‌های نمونه‌اند — نه بسته‌های آماده. هر کدام را می‌شود از نو، برای «خودِ او»
+                    ساخت.</p>
+            </div>
+            <div class="exp-pin" id="expPin">
+                <div class="exp-track" id="expTrack"></div>
+            </div>
+            <div class="exp-progress" aria-hidden="true"><i id="expBar"></i></div>
+        </section>
+
+        <!-- ═══════════ سکشن ۶ — دعوت به برنامه‌ریز ═══════════ -->
+        <section class="sec" id="planner">
+            <div class="container plan-grid">
+                <div class="plan-copy">
+                    <span class="overline"><span class="motif" aria-hidden="true"><i></i><i></i></span>Surprise
+                        Planner</span>
+                    <h2 class="h-2 rv-up" style="margin-top:14px">بیا با هم یک غافلگیری بسازیم.</h2>
+                    <p class="lead">چند سؤال کوتاه دربارهٔ مناسبت، سلیقه و بودجه جواب بده تا ایده‌هایی نزدیک به چیزی که
+                        در ذهن داری پیدا کنیم. خودت امتحان کن — همین پایین واقعی است.</p>
+                    <button class="btn btn-primary" data-magnetic data-open-planner>ساختن غافلگیری من <i
+                            data-lucide="arrow-left"></i></button>
+                </div>
+                <div class="plan-preview rv-up" aria-label="پیش‌نمایش تعاملی برنامه‌ریز">
+                    <span class="pp-badge">پیش‌نمایش زنده — همین حالا امتحانش کن</span>
+                    <div class="pp-q">
+                        <span class="pp-avatar" aria-hidden="true"><span class="motif"><i></i><i></i></span></span>
+                        <b>مناسبت چیست؟</b>
+                    </div>
+                    <div class="pp-chips" id="ppChips">
+                        <button class="pp-chip on" data-pp="تولد"><i data-lucide="cake"></i>تولد</button>
+                        <button class="pp-chip" data-pp="سالگرد"><i data-lucide="heart"></i>سالگرد</button>
+                        <button class="pp-chip" data-pp="تشکر"><i data-lucide="flower-2"></i>تشکر</button>
+                        <button class="pp-chip" data-pp="رمانتیک"><i data-lucide="sparkles"></i>رمانتیک</button>
+                    </div>
+                    <div class="pp-visual"><img id="ppImg"
+                            src="./src/assets/images/photo-1464349095431-e9a21285b5f3.webp"
+                            alt="تصویر پیش‌نمایش تجربه"></div>
+                    <p class="pp-line" id="ppLine"></p>
+                    <div class="pp-progress" aria-hidden="true"><i id="ppBar"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ سکشن ۷ — شخصی‌سازی ═══════════ -->
+        <section class="s-perso sec" id="personalize">
+            <div class="container perso-grid">
+                <div>
+                    <span class="overline"><span class="motif"
+                            aria-hidden="true"><i></i><i></i></span>Personalization</span>
+                    <h2 class="h-2 rv-up" style="margin-top:14px">برای «خودِ او» می‌سازیم، نه برای هرکسی.</h2>
+                    <p class="lead" style="margin-top:16px">شهر، تاریخ، حال‌وهوا، بودجه و حتی جمله‌ای که روی کارت
+                        می‌نویسی؛ همه‌چیز با دستِ خودت شکل می‌گیرد. کمی با گزینه‌ها بازی کن تا ببینی.</p>
+                    <div class="perso-controls">
+                        <div class="pc-group">
+                            <label>حال‌وهوا</label>
+                            <div class="seg" id="segMood">
+                                <button class="on" data-v="roman">رمانتیک</button>
+                                <button data-v="happy">شاد</button>
+                                <button data-v="minimal">مینیمال</button>
+                            </div>
+                        </div>
+                        <div class="pc-group">
+                            <label>اندازهٔ تجربه</label>
+                            <div class="seg" id="segSize">
+                                <button data-v="simple">ساده</button>
+                                <button class="on" data-v="std">استاندارد</button>
+                                <button data-v="full">جامع</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="perso-card rv-up" id="persoCard">
+                    <span class="pc-stamp">نمونهٔ نمایشی</span>
+                    <p class="pc-occasion">Sample Plan · تجربهٔ نمونه</p>
+                    <h3 class="pc-title" id="pcTitle"></h3>
+                    <div class="pc-rows">
+                        <div class="pc-row"><span>مناسبت</span><span>تولد</span></div>
+                        <div class="pc-row"><span>شهر</span><span>تهران</span></div>
+                        <div class="pc-row"><span>حال‌وهوا</span><span id="pcMood"></span></div>
+                        <div class="pc-row"><span>اندازه</span><span id="pcSize"></span></div>
+                    </div>
+                    <ul class="pc-items" id="pcItems"></ul>
+                    <p class="pc-note">اقلام و قیمت نهایی پس از گفت‌وگو و تأیید تأمین‌کننده‌ها مشخص می‌شود.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ سکشن ۸ — قیمت شفاف ═══════════ -->
+        <section class="sec" id="pricing">
+            <div class="container">
+                <span class="overline"><span class="motif" aria-hidden="true"><i></i><i></i></span>Transparent
+                    Pricing</span>
+                <h2 class="h-2 rv-up" style="margin-top:14px;max-width:640px">همه‌چیز روشن، قبل از اینکه تصمیم بگیری.
+                </h2>
+                <div class="price-grid" style="margin-top:clamp(38px,5vw,60px)">
+                    <div class="price-points">
+                        <div class="pp-item rv-up"><i data-lucide="receipt-text"></i>
+                            <div><b>پیش‌فاکتور ریزشده</b>
+                                <p>هر تجربه از اقلام جداگانه با قیمت مشخص ساخته می‌شود؛ نه یک عدد کلی و مبهم.</p>
+                            </div>
+                        </div>
+                        <div class="pp-item rv-up"><i data-lucide="plus"></i>
+                            <div><b>افزودنی‌ها جدایند</b>
+                                <p>هر چیزی اضافه یا کم کنی، همان لحظه در مجموع دیده می‌شود.</p>
+                            </div>
+                        </div>
+                        <div class="pp-item rv-up"><i data-lucide="badge-check"></i>
+                            <div><b>هزینهٔ هماهنگی، واضح و جدا</b>
+                                <p>می‌دانی دقیقاً برای چه چیزی پول می‌دهی — قبل از هر تأیید نهایی.</p>
+                            </div>
+                        </div>
+                        <div class="pp-item rv-up"><i data-lucide="eye"></i>
+                            <div><b>هیچ پرداختی قبل از تأییدِ خودِ تو</b>
+                                <p>قیمت دقیق پس از استعلام از تأمین‌کننده‌ها نهایی و برای تأیید فرستاده می‌شود.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="receipt rv-up" id="receipt">
+                        <div class="rc-head"><b>نمونهٔ یک پیش‌فاکتور</b><span class="rc-demo">اعداد نمایشی</span></div>
+                        <div class="rc-rows" id="rcRows"></div>
+                        <div class="rc-sep"></div>
+                        <div class="rc-fee"><span>هزینهٔ هماهنگی (نمونه)</span><span id="rcFee">۰</span></div>
+                        <div class="rc-total"><span>جمع下山 کل <small>(نمونه)</small></span><span id="rcTotal">۰
+                                تومان</span></div>
+                        <p class="rc-disclaim">این پیش‌فاکتور صرفاً برای نمایش ساختار قیمت‌گذاری است؛ قیمت‌های واقعی پس
+                            از استعلام از تأمین‌کننده‌ها اعلام می‌شود و هیچ سفارشی بدون تأیید تو نهایی نمی‌شود.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ سکشن ۹ — چرا NEARLY ═══════════ -->
+        <section class="sec" id="why" style="background:var(--cream)">
+            <div class="container why-grid">
+                <div class="why-visual rv-up">
+                    <div class="main"><img
+                            src="./src/assets/images/photo-1520333789090-1afc82db536a.webp"
+                            alt="ثبت یک لحظهٔ خاص با دوربین" loading="lazy" class="img-warm" data-prlx></div>
+                    <div class="why-float"><span class="motif" aria-hidden="true"><i></i><i></i></span>هر تجربه با
+                        وسواسِ جزئیاتِ یک هدیهٔ دستی چیده می‌شود — چون برای یک نفرِ خاص است.</div>
+                </div>
+                <div>
+                    <span class="overline"><span class="motif" aria-hidden="true"><i></i><i></i></span>Why Nearly</span>
+                    <h2 class="h-2 rv-up" style="margin-top:14px">کنارت هستیم؛ از ایده تا خودِ لحظه.</h2>
+                    <div class="why-list" style="margin-top:26px">
+                        <div class="why-item rv-up"><span class="motif" aria-hidden="true"><i></i><i></i></span>
+                            <div>
+                                <h3>هماهنگی محلی در ایران</h3>
+                                <p>با افراد و مجموعه‌های محلی که شهرشان و کارشان را می‌شناسند.</p>
+                            </div>
+                        </div>
+                        <div class="why-item rv-up"><span class="motif" aria-hidden="true"><i></i><i></i></span>
+                            <div>
+                                <h3>یکجا هماهنگ می‌شود</h3>
+                                <p>گل، کیک، دکور و عکاسی؛ به‌جای ده پیگیریِ جداگانه، یک گفت‌وگو.</p>
+                            </div>
+                        </div>
+                        <div class="why-item rv-up"><span class="motif" aria-hidden="true"><i></i><i></i></span>
+                            <div>
+                                <h3>ارتباط روشن</h3>
+                                <p>در هر مرحله می‌دانی چه چیزی تأیید شده و چه چیزی هنوز نه.</p>
+                            </div>
+                        </div>
+                        <div class="why-item rv-up"><span class="motif" aria-hidden="true"><i></i><i></i></span>
+                            <div>
+                                <h3>وسواسِ جزئیات</h3>
+                                <p>همان‌قدر که تو برای جزئیات وقت می‌گذاری، ما هم می‌گذاریم.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ سکشن ۱۰ — جملهٔ برند ═══════════ -->
+        <section class="s-quote" id="quote">
+            <div class="bg" data-prlx-bg aria-hidden="true"></div>
+            <div class="veil" aria-hidden="true"></div>
+            <div class="container q-in">
+                <span class="q-mark" aria-hidden="true">”</span>
+                <p class="q-text words-scrub">گاهی یک گل، یک کیک یا یک هدیه فقط یک چیز نیست؛ <span class="q-inner">راهی
+                        است برای گفتنِ «کاش نزدیکت بودم».</span></p>
+            </div>
+        </section>
+
+        <!-- ═══════════ سکشن ۱۱ — سؤالات ═══════════ -->
+        <section class="sec" id="faq">
+            <div class="container faq-grid">
+                <div class="faq-aside">
+                    <span class="overline"><span class="motif" aria-hidden="true"><i></i><i></i></span>FAQ</span>
+                    <h2 class="h-2 rv-up">سؤال‌های رایج</h2>
+                    <p class="lead rv-up">اگر جوابت این‌جا نیست، از برنامه‌ریز شروع کن؛ در همان مسیر می‌توانی سؤالت را
+                        بنویسی.</p>
+                    <button class="btn btn-ghost rv-up" data-open-planner>شروع یک گفت‌وگو <i
+                            data-lucide="arrow-left"></i></button>
+                </div>
+                <div class="acc" id="faqAcc"></div>
+            </div>
+        </section>
+
+        <!-- ═══════════ سکشن ۱۲ — CTA پایانی ═══════════ -->
+        <section class="s-final sec on-dark" id="cta-final">
+            <span class="final-word" data-prlx-bg aria-hidden="true">nearly</span>
+            <div class="container">
+                <div class="final-dots" aria-hidden="true"><i id="fd1"></i><i id="fd2"></i></div>
+                <h2 class="h-display rv-up">یک لحظهٔ قشنگ،<br>از همین‌جا شروع می‌شود.</h2>
+                <p class="lead rv-up">چند دقیقه گفت‌وگو کافی است تا اولین ایده‌هایش را ببینی. بدون تعهد، بدون پرداخت —
+                    فقط شروع.</p>
+                <div class="final-ctas rv-up">
+                    <button class="btn btn-peach" data-magnetic data-open-planner>شروع برنامه‌ریزی <i
+                            data-lucide="arrow-left"></i></button>
+                    <a class="btn btn-ghost on-plum" href="#faq">هنوز سؤالی دارم</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══════════ فوتر ═══════════ -->
+    <footer class="site-footer" id="footer">
+        <div class="container">
+            <div class="foot-grid">
+                <div class="foot-brand">
+                    <span class="logo-word">nearly <span class="motif"
+                            style="margin-inline-start:8px"><i></i><i></i></span></span>
+                    <p>پلی کوچک بین دلت و دست‌های او؛ برای ساختن لحظه‌هایی که فاصله در آن‌ها نمی‌گنجد.</p>
+                </div>
+                <div class="foot-col">
+                    <h4>Explore</h4>
+                    <a href="#services">خدمات</a>
+                    <a href="#experiences">تجربه‌ها</a>
+                    <a href="#how">روند کار</a>
+                    <a href="#pricing">قیمت شفاف</a>
+                </div>
+                <div class="foot-col">
+                    <h4>Services</h4>
+                    <a href="#services">گل و دسته‌گل</a>
+                    <a href="#services">کیک و دسر</a>
+                    <a href="#services">شام و رستوران</a>
+                    <a href="#services">دکور و جشن</a>
+                </div>
+                <div class="foot-col">
+                    <h4>Support</h4>
+                    <a href="#faq">سؤال‌های رایج</a>
+                    <a href="#" data-soon>تماس و پشتیبانی <small>به‌زودی</small></a>
+                    <a href="#" data-soon>سیاست حفظ سورپرایز <small>به‌زودی</small></a>
+                    <div class="lang-sw" style="margin-top:12px;display:inline-flex;border-color:var(--hair-ivory)"
+                        role="group" aria-label="انتخاب زبان">
+                        <button class="on" type="button" style="color:rgba(247,243,237,.6)">فا</button>
+                        <button type="button" data-lang="en" style="color:rgba(247,243,237,.6)">EN</button>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-bottom container" style="padding-inline:0">
+                <span>© ۱۴۰۴ NEARLY — ساخته‌شده با دقتِ زیاد</span>
+                <span>این نسخه یک پیش‌نمایش است؛ قیمت‌ها و تجربه‌ها نمونه‌اند.</span>
+            </div>
+            <div class="foot-word" aria-hidden="true">nearly</div>
+        </div>
+    </footer>
+
+    <!-- کشوی دسته‌بندی خدمات -->
+    <div class="drawer-bg" id="drawerBg"></div>
+    <aside class="drawer" id="catDrawer" role="dialog" aria-modal="true" aria-label="جزئیات دسته‌بندی">
+        <div class="dr-head">
+            <div>
+                <span class="overline" id="drLatin"></span>
+                <h3 class="h-2" id="drTitle" style="font-size:1.6rem;margin-top:8px"></h3>
+            </div>
+            <button class="dr-close" id="drClose" aria-label="بستن"><i data-lucide="x"></i></button>
+        </div>
+        <div class="dr-img"><img id="drImg" src="./src/assets/images/photo-1547514701-42782101795e.webp" alt=""></div>
+        <ul class="dr-list" id="drList"></ul>
+        <p class="dr-note">همه‌چیز بر اساس تاریخ، شهر و سلیقهٔ تو شخصی می‌شود؛ قیمت دقیق پس از گفت‌وگو مشخص می‌شود.</p>
+        <button class="btn btn-primary" data-open-planner id="drCta">بیا این را بسازیم <i
+                data-lucide="arrow-left"></i></button>
+    </aside>
+
+    <!-- ═══════════ برنامه‌ریز تمام‌صفحه ═══════════ -->
+    <div class="planner" id="plannerOverlay" role="dialog" aria-modal="true" aria-label="برنامه‌ریز غافلگیری">
+        <div class="pl-top">
+            <span class="logo-word">nearly</span>
+            <span class="pl-stepnum" id="plStepNum">گام ۱ از ۷</span>
+            <div class="pl-progress" id="plProgress" aria-hidden="true"></div>
+            <div class="pl-actions">
+                <button class="icon-btn" id="plRestart" aria-label="شروع از اول"><i
+                        data-lucide="rotate-ccw"></i></button>
+                <button class="icon-btn" id="plClose" aria-label="بستن برنامه‌ریز"><i data-lucide="x"></i></button>
+            </div>
+        </div>
+        <div class="pl-body">
+            <aside class="pl-visual" aria-hidden="true">
+                <img id="plVisImg"
+                    src="./src/assets/images/photo-1513151233558-d860c5398176.webp"
+                    alt="">
+                <div class="vm" id="plVisChips"></div>
+            </aside>
+            <div class="pl-chat" id="plChat"></div>
+        </div>
+    </div>
+
+    <div id="toasts" aria-live="polite"></div>
+
+    <script type="module" src="./src/js/main.js"></script>
+</body>
+
+</html>
